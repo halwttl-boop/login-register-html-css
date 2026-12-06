@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-light min-vh-100 d-flex flex-column">
+
+  <nav class="navbar navbar-light bg-white border-bottom px-4">
+    <span class="navbar-brand fw-bold text-primary">MyApp</span>
+    <a href="index.html" id="logoutBtn" class="btn btn-outline-danger btn-sm">
+      <i class="bi bi-box-arrow-right me-1"></i>Logout
+    </a>
+  </nav>
+
+  <main class="container my-auto py-5">
+    <div class="card border-0 shadow-sm rounded-4 mx-auto text-center p-4 p-sm-5" style="max-width: 480px;">
+      <div class="text-success mb-3">
+        <i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i>
+      </div>
+      <h3 id="welcomeHeading" class="fw-bold mb-2">You're Logged In!</h3>
+      <p class="text-muted mb-4">
+        This is a placeholder dashboard page. Your main application content will go here.
+      </p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="index.html" class="btn btn-primary px-4">Back to Login</a>
+        <a href="register.html" class="btn btn-outline-secondary px-4">Register Page</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('registeredUser'));
+    if (sessionStorage.getItem('isLoggedIn') !== 'true' || !user) {
+      window.location.href = 'index.html';
+    } else {
+      document.getElementById('welcomeHeading').textContent = `Welcome, ${user.name}!`;
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('isLoggedIn');
+    });
+  </script>
+</body>
+</html>

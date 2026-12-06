@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-light min-vh-100 d-flex align-items-center justify-content-center p-3">
+
+  <div class="card shadow-sm border-0 rounded-4 w-100" style="max-width: 400px;">
+    <div class="card-body p-4 p-sm-5">
+      
+      <h4 class="fw-bold text-center mb-1">Welcome Back</h4>
+      <p class="text-muted text-center small mb-4">Sign in to your account</p>
+
+      <div id="loginSuccess" class="alert alert-success py-2 small d-none">Account created! Please sign in.</div>
+      <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+
+      <form id="loginForm">
+        <div class="form-floating mb-3">
+          <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+          <label for="loginEmail">Email address</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+          <label for="loginPassword">Password</label>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4 small">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe">
+            <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
+          </div>
+          <a href="#" class="text-decoration-none">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Sign In</button>
+      </form>
+
+      <p class="text-center text-muted small mt-4 mb-0">
+        Don't have an account? <a href="register.html" class="fw-semibold text-decoration-none">Sign Up</a>
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('registered')) {
+      document.getElementById('loginSuccess').classList.remove('d-none');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const errorBox = document.getElementById('loginError');
+      const savedUser = JSON.parse(localStorage.getItem('registeredUser'));
+
+      if (!savedUser) {
+        errorBox.textContent = "No account found. Please Sign Up first.";
+        errorBox.classList.remove('d-none');
+        return;
+      }
+
+      if (email === savedUser.email && pass === savedUser.pass) {
+        sessionStorage.setItem('isLoggedIn', 'true');
+        window.location.href = 'home.html';
+      } else {
+        errorBox.textContent = "Invalid email or password.";
+        errorBox.classList.remove('d-none');
+      }
+    });
+  </script>
+</body>
+</html>
